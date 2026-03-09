@@ -1,0 +1,40 @@
+---
+- name: Configuracion de servidores
+  hosts: servidores
+  become: yes
+
+  tasks:
+
+    - name: Actualizar cache de apt
+      apt:
+        update_cache: yes
+
+    - name: Crear usuario itla
+      user:
+        name: itla
+        state: present
+        shell: /bin/bash
+        create_home: yes
+
+    - name: Crear carpeta app
+      file:
+        path: /home/itla/app
+        state: directory
+        owner: itla
+        group: itla
+        mode: '0755'
+
+    - name: Crear archivo hola.txt
+      copy:
+        dest: /home/itla/app/hola.txt
+        content: "Hola desde Ansible"
+
+    - name: Instalar cowsay
+      apt:
+        name: cowsay
+        state: present
+
+    - name: Instalar htop
+      apt:
+        name: htop
+        state: present
